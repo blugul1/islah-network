@@ -1153,6 +1153,119 @@
 </style>
 <!-- GROW HERO v7.4 2026-11-28: full-bleed hero photo, giant headline, one gold CTA, corner card p2; FINAL v7.4, live -->
 <!-- DIRECTION A SHAHI ZUMURRUD v7.5 2026-11-28: cream ground #fdf7ec, alt #ebe3da, deep green bands #0B3D2E, gold rules, green buttons, square Kufic, marquee removed -->
+<style>
+/* LIQUID GLASS + SHRINK HEADER v7.6 2026-11-29: water over a transparent mirror */
+@keyframes liquid-drift-2 {
+  from { background-position: 0% 0%, 100% 100%; }
+  to { background-position: 30% 25%, 70% 70%; }
+}
+@keyframes liquid-drift-3 {
+  from { background-position: 0% 0%, 100% 100%, 0% 0%; }
+  to { background-position: 30% 25%, 70% 70%, 0% 0%; }
+}
+@keyframes liquid-sheen {
+  from { transform: translateX(-130%) skewX(-18deg); }
+  to { transform: translateX(260%) skewX(-18deg); }
+}
+/* Header: translucent deep green, blur, drifting glows, faint sheen sweep */
+.site-header {
+  background: linear-gradient(180deg, rgba(11,61,46,.88), rgba(11,61,46,.82));
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+  transition: box-shadow .45s ease;
+  overflow: hidden; /* clips the sheen sweep: without this its translateX(260%) sticks ~22% past the right edge and creates horizontal overflow */
+}
+.site-header::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(480px 180px at 18% 0%, rgba(0,125,16,.38), transparent 65%),
+    radial-gradient(420px 170px at 85% 100%, rgba(201,168,106,.20), transparent 65%);
+  animation: liquid-drift-2 22s ease-in-out infinite alternate;
+}
+.site-header::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 34%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(250,248,243,.07), transparent);
+  animation: liquid-sheen 16s ease-in-out infinite alternate;
+}
+.site-header > .container { position: relative; z-index: 1; }
+/* Subpage banner: same glows over the green gradient */
+.subpage-banner {
+  background-image:
+    radial-gradient(560px 220px at 12% 0%, rgba(0,125,16,.30), transparent 65%),
+    radial-gradient(480px 220px at 88% 100%, rgba(201,168,106,.16), transparent 65%),
+    linear-gradient(135deg, #007D10 0%, #0B3D2E 100%);
+  animation: liquid-drift-3 26s ease-in-out infinite alternate;
+}
+/* Footer: deep green with drifting glows */
+.site-footer {
+  background-color: #0B3D2E;
+  background-image:
+    radial-gradient(640px 240px at 15% 0%, rgba(0,125,16,.32), transparent 65%),
+    radial-gradient(560px 240px at 85% 100%, rgba(201,168,106,.16), transparent 65%);
+  animation: liquid-drift-2 28s ease-in-out infinite alternate;
+}
+/* Hero stats inset: leftover navy #142B4B fixed to deep green + glows */
+.hero-solid-inset {
+  background-color: #0B3D2E;
+  background-image:
+    radial-gradient(420px 170px at 15% 0%, rgba(0,125,16,.45), transparent 65%),
+    radial-gradient(380px 170px at 85% 100%, rgba(201,168,106,.22), transparent 65%);
+  animation: liquid-drift-2 24s ease-in-out infinite alternate;
+}
+/* Subscribe strip: the last big navy surface (#10233D -> #17345B gradient)
+   becomes deep green + glows, per the settled no-blue rule. */
+.subscribe-strip {
+  background-color: #0B3D2E;
+  background-image:
+    radial-gradient(640px 220px at 12% 0%, rgba(0,125,16,.35), transparent 65%),
+    radial-gradient(520px 220px at 88% 100%, rgba(201,168,106,.16), transparent 65%);
+  animation: liquid-drift-2 28s ease-in-out infinite alternate;
+}
+/* Hero overlay: slow glow over the photo, under the text. The section gets
+   z-index 0 (its own stacking context) and the glow z-index -1, so the glow
+   sits above the photo background and below all content WITHOUT re-anchoring
+   the corner card: positioning .hero-grid would move the card 130px right
+   and overlap the stats bar (caught by probe 29 Nov). */
+.hero-section { z-index: 0; }
+.hero-section::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background-image:
+    radial-gradient(720px 340px at 78% 18%, rgba(0,125,16,.20), transparent 62%),
+    radial-gradient(520px 280px at 12% 88%, rgba(201,168,106,.14), transparent 62%);
+  animation: liquid-drift-2 26s ease-in-out infinite alternate;
+}
+/* Shrink header on scroll down */
+.site-header .header-top {
+  max-height: 200px;
+  transition: max-height .45s ease, opacity .3s ease, padding-block .45s ease;
+}
+.site-header .main-nav { transition: padding-block .45s ease; }
+.site-header .logo-frame { transition: transform .45s ease; }
+.site-header .brand-title { transition: font-size .45s ease; }
+.site-header.scrolled { box-shadow: 0 10px 34px rgba(5,12,24,.38); }
+.site-header.scrolled .header-top {
+  max-height: 0; opacity: 0; padding-block: 0; overflow: hidden;
+}
+.site-header.scrolled .main-nav { padding-block: .3rem; }
+.site-header.scrolled .logo-frame { transform: scale(.8); }
+.site-header.scrolled .brand-title { font-size: 1.05rem; }
+/* Mini brand in the nav row, visible only when the header is shrunk */
+.nav-brand { display: none; align-items: center; text-decoration: none; flex-shrink: 0; }
+.site-header.scrolled .nav-brand { display: inline-flex; }
+.nav-brand-sq {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border: 1px solid rgba(201,168,106,.7);
+  border-radius: 4px; background: rgba(11,61,46,.6);
+  color: #C9A86A; font-size: .8rem; line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .header-top, .site-header .main-nav,
+  .site-header .logo-frame, .site-header .brand-title { transition: none; }
+  .site-header::before, .site-header::after, .subpage-banner,
+  .site-footer, .hero-solid-inset, .hero-section::after { animation: none; }
+}
+</style>
 </head>
 <body>
   <a href="#main-content" class="skip-link" id="skip-link-el">مواد پر جائیں</a>
@@ -3443,7 +3556,7 @@
 
         // Navigation bar (9 distinct pages)
         const navEl = document.getElementById('primary-nav');
-        navEl.innerHTML = t.nav.map(item => `
+        navEl.innerHTML = '<a href="#home" class="nav-brand" aria-label="Islah Network Home"><span class="nav-brand-sq">اصلاح</span></a>' + t.nav.map(item => `
           <a href="#${item.id}"
              class="nav-link ${item.accent ? 'nav-donate' : ''}"
              data-route="${item.id}"
@@ -3924,5 +4037,23 @@
       renderAll();
     })();
   </script>
+<script>
+/* SHRINK HEADER v7.6 2026-11-29: collapse header-top on scroll down past 60px */
+(function () {
+  if (window.__islahHeaderShrink) return;
+  window.__islahHeaderShrink = true;
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
+</script>
 </body>
 </html>
